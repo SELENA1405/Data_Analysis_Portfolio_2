@@ -68,6 +68,12 @@
 .skills-group:nth-child(3n),
 .cert-card:nth-child(3n) { --tint: var(--chamomile); }
 
+/* certificates sit in rows of three, so the colours shift one place per row
+   and mix diagonally instead of lining up in columns */
+.cert-card:nth-child(9n+1), .cert-card:nth-child(9n+6), .cert-card:nth-child(9n+8) { --tint: var(--sea); }
+.cert-card:nth-child(9n+2), .cert-card:nth-child(9n+4), .cert-card:nth-child(9n+9) { --tint: var(--peony); }
+.cert-card:nth-child(9n+3), .cert-card:nth-child(9n+5), .cert-card:nth-child(9n+7) { --tint: var(--chamomile); }
+
 #experience .timeline-item                { --tint: var(--sea); }
 #education  .timeline-item:nth-child(odd)  { --tint: var(--peony); }
 #education  .timeline-item:nth-child(even) { --tint: var(--chamomile); }
@@ -1957,33 +1963,33 @@ main > section#contact {
     transition: transform 520ms var(--ease-gather), box-shadow 0.3s ease;
   }
 
-  /* each card's place in the pile, the peek and the fan
-     (100% = one card width, + the 1.5rem gap = one column over) */
-  .cert-spread .cert-card:nth-child(1) {
-    --pile-x: calc(100% + 1.5rem);
-    --deck-r: 0deg;
-    --peek-r: -2deg;
-    --fan-y: 1.25rem;
-    --fan-r: -3.5deg;
-    z-index: 3;
-  }
-
-  .cert-spread .cert-card:nth-child(2) {
-    --pile-x: 0px;
-    --deck-r: -3deg;
-    --peek-r: -6deg;
-    --fan-y: 0rem;
-    --fan-r: 0deg;
-    z-index: 2;
-  }
-
-  .cert-spread .cert-card:nth-child(3) {
-    --pile-x: calc(-100% - 1.5rem);
+  /* tilt in the pile and the peek: alternating sides, the top card straight.
+     Where each card lands in the pile (--pile-x / --pile-y) and the stacking
+     order are measured by the script, so any number of cards works. */
+  .cert-spread .cert-card {
     --deck-r: 3deg;
     --peek-r: 6deg;
-    --fan-y: 1.25rem;
-    --fan-r: 3.5deg;
-    z-index: 1;
+  }
+
+  .cert-spread .cert-card:nth-child(2n) {
+    --deck-r: -3deg;
+    --peek-r: -6deg;
+  }
+
+  .cert-spread .cert-card:nth-child(1) {
+    --deck-r: 0deg;
+    --peek-r: -2deg;
+  }
+
+  /* the fan, per column: outer columns tilt outward and drop a little */
+  .cert-spread .cert-card:nth-child(3n+1) { --fan-y: 1.25rem; --fan-r: -3.5deg; }
+  .cert-spread .cert-card:nth-child(3n+2) { --fan-y: 0rem;    --fan-r: 0deg; }
+  .cert-spread .cert-card:nth-child(3n)   { --fan-y: 1.25rem; --fan-r: 3.5deg; }
+
+  /* the grid shrinks to the pile's height while stacked (height set by the script) */
+  .cert-spread .certs-grid {
+    position: relative;
+    transition: height 520ms var(--ease-gather);
   }
 
   /* stacked */
@@ -1992,7 +1998,8 @@ main > section#contact {
   }
 
   .cert-spread:not(:has(.spread-toggle-input:checked)) .cert-card {
-    --x: var(--pile-x);
+    --x: var(--pile-x, 0px);
+    --y: var(--pile-y, 0px);
     --r: var(--deck-r);
     box-shadow: var(--shadow-md);
   }
@@ -2010,8 +2017,9 @@ main > section#contact {
     transition: transform 480ms var(--ease-throw), box-shadow 0.3s ease;
   }
 
-  .cert-spread:has(.spread-toggle-input:checked) .cert-card:nth-child(3) {
-    transition-delay: 30ms;
+  /* a short ripple: each card leaves the pile just after the one before */
+  .cert-spread:has(.spread-toggle-input:checked) .cert-card {
+    transition-delay: calc(var(--i, 0) * 30ms);
   }
 
   .cert-spread:has(.spread-toggle-input:checked) .cert-card:hover {
@@ -2028,8 +2036,8 @@ main > section#contact {
 
 /* narrower screens: a gentler fan, so the tilted corners stay on screen */
 @media (min-width: 821px) and (max-width: 1100px) {
-  .cert-spread .cert-card:nth-child(1) { --fan-r: -2deg; --fan-y: 0.75rem; }
-  .cert-spread .cert-card:nth-child(3) { --fan-r: 2deg;  --fan-y: 0.75rem; }
+  .cert-spread .cert-card:nth-child(3n+1) { --fan-r: -2deg; --fan-y: 0.75rem; }
+  .cert-spread .cert-card:nth-child(3n)   { --fan-r: 2deg;  --fan-y: 0.75rem; }
 }
 
 /* reduced motion */

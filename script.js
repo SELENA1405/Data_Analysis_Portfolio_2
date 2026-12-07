@@ -456,28 +456,83 @@ if (contactCard) {
 
 
 /* ── ACHIEVEMENTS: card spread ──
-   The toggle (a checkbox) does the work in CSS. This adds two things:
-   clicking the stacked pile spreads it, and while stacked, the cards hidden
-   under the top one are switched off so keyboard focus can't land on them. */
+   The toggle (a checkbox) does the work in CSS. The script:
+   - measures where each card has to move to land on the pile (the middle
+     column of the first row), so the pile works for any number of cards;
+   - shrinks the grid to the pile's height while stacked, so there is no
+     empty space below it, and grows it back when the cards spread;
+   - spreads the pile when it is clicked;
+   - switches off the cards hidden under the top one, so keyboard focus
+     can't land on them. */
 const certSpread  = document.querySelector('.cert-spread');
 const spreadInput = document.querySelector('.spread-toggle-input');
+const certGrid    = document.querySelector('.cert-spread .certs-grid');
 const certCards   = [...document.querySelectorAll('.cert-spread .cert-card')];
 const wideCerts   = window.matchMedia('(min-width: 821px)');
+
+function measureCertPile() {
+  if (!wideCerts.matches) {
+    certGrid.style.height = '';
+    certCards.forEach((card) => {
+      card.style.removeProperty('--pile-x');
+      card.style.removeProperty('--pile-y');
+      card.style.zIndex = '';
+    });
+    return;
+  }
+
+  // the pile sits where the second card is laid out: first row, middle column
+  const target = certCards[Math.min(1, certCards.length - 1)];
+  let pileH = 0;
+  let fullH = 0;
+  certCards.forEach((card, i) => {
+    // offsets come from the layout, so the cards' own transforms don't skew them
+    card.style.setProperty('--pile-x', `${target.offsetLeft - card.offsetLeft}px`);
+    card.style.setProperty('--pile-y', `${target.offsetTop - card.offsetTop}px`);
+    card.style.zIndex = String(certCards.length - i);
+    pileH = Math.max(pileH, target.offsetTop + card.offsetHeight);
+    fullH = Math.max(fullH, card.offsetTop + card.offsetHeight);
+  });
+  const padBottom = parseFloat(getComputedStyle(certGrid).paddingBottom) || 0;
+  certGrid.dataset.pileH = pileH + padBottom;
+  certGrid.dataset.fullH = fullH + padBottom;
+}
 
 function syncCertSpread() {
   const stackedNow = wideCerts.matches && !spreadInput.checked;
   certCards.forEach((card, i) => { card.inert = stackedNow && i > 0; });
+  if (wideCerts.matches) {
+    certGrid.style.height = `${stackedNow ? certGrid.dataset.pileH : certGrid.dataset.fullH}px`;
+  }
 }
 
-if (certSpread && spreadInput) {
+function refreshCertSpread() {
+  // measure with the grid at its natural height, then set it again
+  certGrid.style.transition = 'none';
+  certGrid.style.height = '';
+  measureCertPile();
+  syncCertSpread();
+  void certGrid.offsetHeight;
+  certGrid.style.transition = '';
+}
+
+if (certSpread && spreadInput && certGrid) {
   spreadInput.addEventListener('change', syncCertSpread);
-  wideCerts.addEventListener('change', syncCertSpread);
-  certSpread.querySelector('.certs-grid').addEventListener('click', (e) => {
+  wideCerts.addEventListener('change', refreshCertSpread);
+  certGrid.addEventListener('click', (e) => {
     if (!wideCerts.matches || spreadInput.checked || e.target.closest('a')) return;
     spreadInput.checked = true;
     syncCertSpread();
   });
-  syncCertSpread();
+
+  let certResizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(certResizeTimer);
+    certResizeTimer = setTimeout(refreshCertSpread, 150);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshCertSpread);
+  window.addEventListener('load', refreshCertSpread);
+  refreshCertSpread();
 }
 
 

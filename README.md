@@ -21,8 +21,21 @@ This site brings together my projects, experience, education and skills in one p
 | **Education** | B.Sc. Computer & Data Science, and Bachelor of Computer Science in Artificial Intelligence (double degree) |
 | **Skills** | Data analysis, statistics & ML, programming, visualization, analytical skills |
 | **Projects** | Data science and machine learning projects, each with its code and a live demo |
-| **Achievements** | Academic awards and certificates |
+| **Achievements** | Academic awards, DataCamp certificates in data analysis and machine learning, and workshop certificates |
 | **Contact** | Email, LinkedIn and GitHub |
+
+### Certifications
+
+| Certificate | Issuer | Completed |
+| --- | --- | --- |
+| [Unsupervised Learning in Python](assets/certificates/datacamp-unsupervised-learning-in-python.pdf) | DataCamp | November 2026 |
+| [Machine Learning with Tree-Based Models in Python](assets/certificates/datacamp-machine-learning-with-tree-based-models-in-python.pdf) | DataCamp | November 2026 |
+| [Supervised Learning with scikit-learn](assets/certificates/datacamp-supervised-learning-with-scikit-learn.pdf) | DataCamp | November 2026 |
+| [Introduction to Regression with statsmodels in Python](assets/certificates/datacamp-introduction-to-regression-with-statsmodels-in-python.pdf) | DataCamp | October 2026 |
+| [Exploratory Data Analysis in Python](assets/certificates/datacamp-exploratory-data-analysis-in-python.pdf) | DataCamp | September 2026 |
+| 4.00 Scholar Certificate of Recognition | Global Academy @ Siam University | June 2026 |
+| Academic Award Medal | Global Academy @ Siam University | June 2026 |
+| [Entrepreneurship Workshop Certificate](https://github.com/SELENA1405/SELENA1405/blob/main/certificates/Masterclass-YouthLeadershipSummit-2025.pdf) | ThinkX Global | August 2025 |
 
 ### Data science & machine learning projects
 
@@ -61,7 +74,8 @@ Data_Analysis_Portfolio_2/
 ├── script.js               # typing effect, scroll animations, filters, card effects and nav
 └── assets/
     ├── image.png           # profile photo
-    └── preview.jpg         # screenshot used in this README
+    ├── preview.jpg         # screenshot used in this README
+    └── certificates/       # certificate PDFs linked from the Achievements cards
 ```
 
 ## Run it locally
@@ -88,6 +102,7 @@ The site is a static page, so it can be hosted with **GitHub Pages**: in the rep
 ## Updating the content
 
 - **Add a project:** copy an `<article class="project-card">` block in the Projects section of `index.html` (the front shows the title, the back holds the description, skills and links).
+- **Add a certificate:** put the PDF in `assets/certificates/` and copy a `<div class="cert-card">` block in the Achievements section of `index.html` (newest first; the first card sits on top of the stacked pile).
 - **Add a skill:** add a `<span class="skill-tag" data-tooltip="…">Skill</span>` to the right group in the Skills section.
 - **Change the typed roles under the name:** edit the `phrases` list at the top of `script.js`.
 - **Colours and text sizes:** change the variables at the top of `styles.css` (`--peony`, `--sea`, `--chamomile`, `--chestnut`, `--fs-*`).
