@@ -10,7 +10,7 @@ Personal portfolio for **Data Analyst, Data Scientist and Machine Learning** rol
 
 ## About
 
-I'm a Computer & Data Science student at Global Academy @ Siam University (Bangkok), with a double degree, the Bachelor of Information Technology in Artificial Intelligence, at La Trobe University. I analyze data with Python, SQL and statistics and turn it into clear, actionable insight.
+I'm a Computer & Data Science student at Global Academy @ Siam University (Bangkok), with a double degree, the Bachelor of Computer Science in Artificial Intelligence, at La Trobe University. I analyze data with Python, SQL and statistics and turn it into clear, actionable insight.
 
 This site brings together my projects, experience, education and skills in one place.
 
@@ -19,9 +19,9 @@ This site brings together my projects, experience, education and skills in one p
 | Section | Contents |
 | --- | --- |
 | **About** | Short intro, key facts (CGPA, languages, interests) and quick stats |
-| **Experience** | Social Media Intern at Marketing Bear (competitor and engagement analysis), and Student Helper (Volunteer) with GA Crew |
+| **Experience** | Social Media Intern at Marketing Bear: competitor and engagement analysis |
 | **Projects** | Data science and machine learning projects with live demos and code |
-| **Education** | B.Sc. Computer & Data Science, and Bachelor of Information Technology in Artificial Intelligence (double degree) |
+| **Education** | B.Sc. Computer & Data Science, and Bachelor of Computer Science in Artificial Intelligence (double degree) |
 | **Skills** | Data analysis, statistics & ML, programming, visualization, analytical skills |
 | **Achievements** | Academic awards and certificates |
 | **Contact** | Email, LinkedIn and GitHub |
@@ -30,9 +30,11 @@ This site brings together my projects, experience, education and skills in one p
 
 | Project | What it does | Stack | Links |
 | --- | --- | --- | --- |
-| **Teaching Evaluation Dashboard** | A Tableau dashboard rebuilt as an interactive Streamlit app: department heatmap, an adjustable threshold that flags instructors needing teaching support, subject-level material scores and semester trends | Python, Pandas, Plotly, Streamlit, Tableau | [Demo](https://academic-and-quality-assurance-staff-dashboard.streamlit.app/) · [Code](https://github.com/SELENA1405/Tableau-to-Streamlit-Visualization) |
-| **FixifAi Classifier** | Classifies air-handling-unit sensor data as fault-free, damper stuck or sensor bias; compares four models with time-block cross-validation | Python, scikit-learn, Pandas, NumPy, Plotly, Matplotlib, Streamlit | [Demo](https://fixifai-classifier.streamlit.app) · [Code](https://github.com/SELENA1405/fixifai-classifier) |
-| **Student Screen Time & Academic Performance** | Tests whether screen time is linked to CGPA among 129 students using correlation, ANOVA, t-tests and regression | Python, Pandas, NumPy, Streamlit | [Demo](https://screen-time-vs-academic-performance.streamlit.app/) · [Code](https://github.com/SELENA1405/screen_time_app) |
+| **Thai Hotel Deal Planner** | Combines Thai tourism, rainfall and temperature data across 77 provinces into a dashboard for planning when and where to run hotel promotions | Python, Pandas, Streamlit, Excel | [Code](https://github.com/SELENA1405/thai-hotel-deal-planner) |
+| **Online Shoppers Purchase Prediction** | Random forest on 12,330 online shopping sessions to predict purchases (about 0.76 ROC-AUC), with a Streamlit app. Group course project | Python, scikit-learn, Seaborn, Streamlit | [Code](https://github.com/SELENA1405/online-shoppers-purchase-prediction) |
+| **Student Screen Time & Academic Performance** | Statistical tests on survey data from 129 students about screen time and grades, presented in a Streamlit app | Python, Pandas, NumPy, Streamlit | [Demo](https://screen-time-vs-academic-performance.streamlit.app/) · [Code](https://github.com/SELENA1405/screen_time_app) |
+| **Interactive Data Dashboard: Tableau & Streamlit** | A Tableau dashboard on teaching evaluations, independently rebuilt with Python, Pandas, Plotly and Streamlit | Tableau, Python, Plotly, Streamlit | [Demo](https://academic-and-quality-assurance-staff-dashboard.streamlit.app/) · [Code](https://github.com/SELENA1405/Tableau-to-Streamlit-Visualization) |
+| **FixifAi Classifier** | Classifies HVAC sensor data as fault-free, damper stuck or sensor bias; compares four models with time-block validation to prevent leakage | Python, scikit-learn, Pandas, NumPy | [Demo](https://fixifai-classifier.streamlit.app) · [Code](https://github.com/SELENA1405/fixifai-classifier) |
 
 ## Built with
 
