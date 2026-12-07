@@ -7,25 +7,29 @@
 
   <link href="styles.css" rel="stylesheet" />
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
 
+<div class="scroll-progress" aria-hidden="true"></div>
+
 <!-- ── NAVBAR ── -->
 <header id="navbar">
   <nav>
-    <h1 class="nav-name">San Ja Nar</h1>
+    <h1 class="nav-name"><a href="#welcome">San Ja Nar</a></h1>
 
     <div class="nav-links">
-      <a href="#about" class="nav-link" data-section="about">About</a>
+      <a href="#about" class="nav-link" data-section="about">About Me</a>
       <a href="#experience" class="nav-link" data-section="experience">Experience</a>
-      <a href="#projects" class="nav-link" data-section="projects">Projects</a>
       <a href="#education" class="nav-link" data-section="education">Education</a>
       <a href="#skills" class="nav-link" data-section="skills">Skills</a>
-      <a href="#certifications" class="nav-link" data-section="certifications">Certifications</a>
+      <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+      <a href="#certifications" class="nav-link" data-section="certifications">Achievements</a>
       <a href="#contact" class="nav-link" data-section="contact">Contact</a>
     </div>
   </nav>
@@ -37,44 +41,53 @@
 <!-- ── HERO ── -->
 <section id="welcome">
 
-  <div class="hero-content">
+  <div class="hero-inner">
 
-    <h2 class="hero-name">San Ja Nar</h2>
+    <div class="hero-content">
 
-    <p class="hero-subtitle">
-      <span class="typed-text"></span>
-      <span class="cursor" aria-hidden="true">|</span>
-    </p>
+      <h2 class="hero-title">
+        Real data.<br>
+        Clear visuals.<br>
+        <em>Insights that matter.</em>
+      </h2>
 
-    <p class="hero-lede">
-      Computer &amp; Data Science student who analyzes data with
-      Python, SQL and statistics, and turns it into clear, actionable insight.
-    </p>
+      <p class="hero-lede">
+        Hi, I'm <strong>San Ja Nar</strong> — a Computer &amp; Data Science student
+        who analyzes data with Python, SQL and statistics, and turns it into clear,
+        actionable insight.
+      </p>
 
-    <div class="hero-ctas">
-      <a href="#projects" class="btn btn-primary">
-        View my projects <span class="btn-arrow" aria-hidden="true">↓</span>
-      </a>
+      <p class="hero-subtitle">
+        <span class="typed-text"></span>
+        <span class="cursor" aria-hidden="true">|</span>
+      </p>
 
-      <a href="#contact" class="btn btn-ghost">
-        Get in touch
-      </a>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">
+          Explore my work <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="#contact" class="btn btn-ghost">
+          Get in touch
+        </a>
+      </div>
+
     </div>
 
-  </div>
 
+    <div class="hero-visual">
+      <div class="hero-image-wrap">
+        <img
+          src="assets/image.png"
+          alt="San Ja Nar — profile photo"
+          class="profile-pic"
+          width="340"
+          height="340"
+          decoding="async"
+        >
+      </div>
+    </div>
 
-  <div class="hero-image-wrap">
-    <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
-    <img
-      src="assets/image.png"
-      alt="San Ja Nar — profile photo"
-      class="profile-pic"
-      width="340"
-      height="340"
-      decoding="async"
-    >
-    <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
   </div>
 
 
@@ -89,14 +102,59 @@
 </section>
 
 
+<!-- ── TOOLS STRIP: a slow, endless glide (decorative; the Skills section lists these properly) ── -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      <span class="marquee-item">Python</span>
+      <span class="marquee-item">SQL</span>
+      <span class="marquee-item">Pandas</span>
+      <span class="marquee-item">NumPy</span>
+      <span class="marquee-item">scikit-learn</span>
+      <span class="marquee-item">Tableau</span>
+      <span class="marquee-item">Streamlit</span>
+      <span class="marquee-item">Plotly</span>
+      <span class="marquee-item">Matplotlib</span>
+      <span class="marquee-item">Excel</span>
+      <span class="marquee-item">Java</span>
+      <span class="marquee-item">Git</span>
+    </div>
+    <div class="marquee-group">
+      <span class="marquee-item">Python</span>
+      <span class="marquee-item">SQL</span>
+      <span class="marquee-item">Pandas</span>
+      <span class="marquee-item">NumPy</span>
+      <span class="marquee-item">scikit-learn</span>
+      <span class="marquee-item">Tableau</span>
+      <span class="marquee-item">Streamlit</span>
+      <span class="marquee-item">Plotly</span>
+      <span class="marquee-item">Matplotlib</span>
+      <span class="marquee-item">Excel</span>
+      <span class="marquee-item">Java</span>
+      <span class="marquee-item">Git</span>
+    </div>
+  </div>
+</div>
+
+
 <!-- ── ABOUT ── -->
 <section id="about" class="fade-in">
 
-  <div class="section-inner">
+  <div class="section-inner about-inner">
 
-    <h2 class="section-heading">About Me</h2>
 
-    <div class="about-grid">
+
+    <div class="about-content">
+
+      <div class="about-head">
+        <p class="eyebrow">A little about me</p>
+
+        <h2 class="section-heading">
+          Turning numbers into something <em>meaningful.</em>
+        </h2>
+      </div>
+
+      <div class="about-body">
 
       <div class="about-text">
 
@@ -114,7 +172,7 @@
         <p>
           I'm still learning, but I love figuring things out and making data easier
           to understand.
-        </p>  
+        </p>
 
       </div>
 
@@ -158,8 +216,6 @@
 
       </div>
 
-    </div>
-
 
     <div class="about-stats" data-stagger>
 
@@ -180,18 +236,24 @@
 
     </div>
 
+      <a href="#projects" class="text-link">See my projects <span aria-hidden="true">→</span></a>
+
+      </div>
+
+    </div>
+
   </div>
 
 </section>
 
 
-<!-- ── EXPERIENCE ── -->
-<section id="experience" class="fade-in">
+<!-- ── EXPERIENCE & EDUCATION (side by side) ── -->
+<div class="resume-band">
+<div class="section-inner resume-row">
 
-  <div class="section-inner">
+<section id="experience" class="fade-in resume-col">
 
-    <h2 class="section-heading">Experience</h2>
-
+    <h2 class="col-heading">Experience</h2>
 
     <div class="timeline" data-stagger>
 
@@ -236,252 +298,12 @@
 
     </div>
 
-  </div>
-
 </section>
 
 
-<!-- ── PROJECTS ── -->
-<section id="projects" class="fade-in">
+<section id="education" class="fade-in resume-col">
 
-  <div class="section-inner">
-
-    <h2 class="section-heading">Projects</h2>
-
-
-    <div class="projects-grid" data-stagger>
-
-
-      <!-- Thai Hotel Deal Planner -->
-      <article class="project-card">
-
-        <div class="project-body">
-
-          <span class="project-tag">Data Analysis</span>
-
-          <h3>Thai Hotel Deal Planner</h3>
-
-          <p>
-            Combined Thai tourism, rainfall and temperature data across 77 provinces into a Streamlit dashboard that shows hotels and booking platforms when demand drops, which travellers to target, and where promotions pay off.
-          </p>
-
-          <ul class="project-skills" data-cascade>
-            <li>Python</li>
-            <li>Pandas</li>
-            <li>Streamlit</li>
-            <li>Excel</li>
-          </ul>
-
-        </div>
-
-        <div class="project-footer">
-
-          <a
-            href="https://github.com/SELENA1405/thai-hotel-deal-planner"
-            target="_blank"
-            rel="noopener"
-            class="proj-link proj-link--primary"
-          >
-            View code →
-          </a>
-
-        </div>
-
-      </article>
-
-
-      <!-- Online Shoppers Purchase Prediction -->
-      <article class="project-card">
-
-        <div class="project-body">
-
-          <span class="project-tag">Machine Learning</span>
-
-          <h3>Online Shoppers Purchase Prediction</h3>
-
-          <p>
-            Trained a random forest on 12,330 online shopping sessions to predict purchases, reaching about 0.76 ROC-AUC, and presented the results in an interactive Streamlit app. Group course project; my part was the analysis, modelling and app.
-          </p>
-
-          <ul class="project-skills" data-cascade>
-            <li>Python</li>
-            <li>scikit-learn</li>
-            <li>Seaborn</li>
-            <li>Streamlit</li>
-          </ul>
-
-        </div>
-
-        <div class="project-footer">
-
-          <a
-            href="https://github.com/SELENA1405/online-shoppers-purchase-prediction"
-            target="_blank"
-            rel="noopener"
-            class="proj-link proj-link--primary"
-          >
-            View code →
-          </a>
-
-        </div>
-
-      </article>
-
-
-      <!-- Student Screen Time -->
-      <article class="project-card">
-
-        <div class="project-body">
-
-          <span class="project-tag">Statistical Analysis</span>
-
-          <h3>Student Screen Time &amp; Academic Performance</h3>
-
-          <p>
-            Explored survey data from 129 university students and ran statistical tests (correlation, ANOVA, t-tests, regression) on screen time and grades, then presented the findings in an interactive Streamlit app. Started as a group project, rebuilt and extended solo.
-          </p>
-
-          <ul class="project-skills" data-cascade>
-            <li>Python</li>
-            <li>Pandas</li>
-            <li>NumPy</li>
-            <li>Streamlit</li>
-          </ul>
-
-        </div>
-
-        <div class="project-footer">
-
-          <a
-            href="https://screen-time-vs-academic-performance.streamlit.app/"
-            target="_blank"
-            rel="noopener"
-            class="proj-link proj-link--primary"
-          >
-            Live demo →
-          </a>
-
-          <a
-            href="https://github.com/SELENA1405/screen_time_app"
-            target="_blank"
-            rel="noopener"
-            class="proj-link"
-          >
-            View code →
-          </a>
-
-        </div>
-
-      </article>
-
-
-      <!-- Interactive Data Dashboard -->
-      <article class="project-card">
-
-        <div class="project-body">
-
-          <span class="project-tag">Data Visualization</span>
-
-          <h3>Interactive Data Dashboard: Tableau &amp; Streamlit</h3>
-
-          <p>
-            Built a Tableau dashboard on teaching evaluations and academic quality, then independently rebuilt it with Python, Pandas, Plotly and Streamlit, adding filters, an adjustable support threshold and summary KPIs.
-          </p>
-
-          <ul class="project-skills" data-cascade>
-            <li>Tableau</li>
-            <li>Python</li>
-            <li>Plotly</li>
-            <li>Streamlit</li>
-          </ul>
-
-        </div>
-
-        <div class="project-footer">
-
-          <a
-            href="https://academic-and-quality-assurance-staff-dashboard.streamlit.app/"
-            target="_blank"
-            rel="noopener"
-            class="proj-link proj-link--primary"
-          >
-            Live demo →
-          </a>
-
-          <a
-            href="https://github.com/SELENA1405/Tableau-to-Streamlit-Visualization"
-            target="_blank"
-            rel="noopener"
-            class="proj-link"
-          >
-            View code →
-          </a>
-
-        </div>
-
-      </article>
-
-
-      <!-- FixifAi Classifier -->
-      <article class="project-card">
-
-        <div class="project-body">
-
-          <span class="project-tag">Machine Learning</span>
-
-          <h3>FixifAi Classifier</h3>
-
-          <p>
-            Classified HVAC sensor data as fault-free, damper stuck or sensor bias. Compared Decision Tree, Random Forest, Logistic Regression and Gradient Boosting, prevented data leakage with time-block validation, and built a Streamlit dashboard.
-          </p>
-
-          <ul class="project-skills" data-cascade>
-            <li>Python</li>
-            <li>scikit-learn</li>
-            <li>Pandas</li>
-            <li>NumPy</li>
-          </ul>
-
-        </div>
-
-        <div class="project-footer">
-
-          <a
-            href="https://fixifai-classifier.streamlit.app"
-            target="_blank"
-            rel="noopener"
-            class="proj-link proj-link--primary"
-          >
-            Live demo →
-          </a>
-
-          <a
-            href="https://github.com/SELENA1405/fixifai-classifier"
-            target="_blank"
-            rel="noopener"
-            class="proj-link"
-          >
-            View code →
-          </a>
-
-        </div>
-
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- ── EDUCATION ── -->
-<section id="education" class="fade-in">
-
-  <div class="section-inner">
-
-    <h2 class="section-heading">Education</h2>
-
+    <h2 class="col-heading">Education</h2>
 
     <div class="timeline" data-stagger>
 
@@ -572,9 +394,10 @@
 
     </div>
 
-  </div>
-
 </section>
+
+</div>
+</div>
 
 
 <!-- ── SKILLS ── -->
@@ -582,7 +405,7 @@
 
   <div class="section-inner">
 
-    <h2 class="section-heading">Skills</h2>
+    <h2 class="section-title">Skills</h2>
 
     <div class="skills-grid" data-stagger>
 
@@ -684,16 +507,369 @@
 </section>
 
 
-<!-- ── CERTIFICATIONS ── -->
+<!-- ── PROJECTS ── -->
+<section id="projects" class="fade-in">
 
+  <div class="section-inner">
+
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">Data analysis and machine learning projects, each with its code and a live demo.</p>
+
+    <div class="project-filters" role="group" aria-label="Filter projects by type">
+      <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter-btn" data-filter="analysis" aria-pressed="false">Data Analysis</button>
+      <button type="button" class="filter-btn" data-filter="ml" aria-pressed="false">Machine Learning</button>
+      <button type="button" class="filter-btn" data-filter="stats" aria-pressed="false">Statistics</button>
+      <button type="button" class="filter-btn" data-filter="viz" aria-pressed="false">Visualization</button>
+    </div>
+    <p class="filter-status visually-hidden" role="status" aria-live="polite"></p>
+
+    <div class="projects-grid">
+
+
+      <!-- Thai Hotel Deal Planner -->
+      <article class="project-card" data-category="analysis">
+        <div class="flip-inner">
+
+          <!-- front: the cover and title -->
+          <div class="flip-face flip-front">
+            <header class="post-head">
+          <span class="post-avatar" aria-hidden="true">SJ</span>
+          <span class="post-handle">selena1405</span>
+          <span class="post-dots" aria-hidden="true">•••</span>
+        </header>
+
+            <div class="post-cover post-cover--sea" aria-hidden="true">
+          <span class="cover-kicker">Data Analysis</span>
+          <span class="cover-title">Hotel<br>Deals</span>
+        </div>
+
+            <div class="flip-front-body">
+              <span class="project-tag">Data Analysis</span>
+              <h3>Thai Hotel Deal Planner</h3>
+              <p class="flip-hint" aria-hidden="true"><span>↻</span> Hover or tap for details</p>
+            </div>
+          </div>
+
+          <!-- back: what it is, the tools, and the links -->
+          <div class="flip-face flip-back">
+            <div class="project-body">
+              <p class="flip-back-title" aria-hidden="true">Thai Hotel Deal Planner</p>
+              <p>Combined Thai tourism, rainfall and temperature data across 77 provinces into a Streamlit dashboard that shows hotels and booking platforms when demand drops, which travellers to target, and where promotions pay off.</p>
+              <ul class="project-skills" data-cascade>
+            <li>Python</li>
+            <li>Pandas</li>
+            <li>Streamlit</li>
+            <li>Excel</li>
+          </ul>
+            </div>
+
+            <div class="project-footer">
+
+          <a
+            href="https://thai-hotel-deal-planner.streamlit.app/"
+            target="_blank"
+            rel="noopener"
+            class="proj-link proj-link--primary"
+          >
+            Live demo →
+          </a>
+
+          <a
+            href="https://github.com/SELENA1405/thai-hotel-deal-planner"
+            target="_blank"
+            rel="noopener"
+            class="proj-link"
+          >
+            View code →
+          </a>
+
+        </div>
+          </div>
+
+        </div>
+      </article>
+
+
+      <!-- Online Shoppers Purchase Prediction -->
+      <article class="project-card" data-category="ml">
+        <div class="flip-inner">
+
+          <!-- front: the cover and title -->
+          <div class="flip-face flip-front">
+            <header class="post-head">
+          <span class="post-avatar" aria-hidden="true">SJ</span>
+          <span class="post-handle">selena1405</span>
+          <span class="post-dots" aria-hidden="true">•••</span>
+        </header>
+
+            <div class="post-cover post-cover--peony" aria-hidden="true">
+          <span class="cover-kicker">Machine Learning</span>
+          <span class="cover-title">Shopper<br>Signals</span>
+        </div>
+
+            <div class="flip-front-body">
+              <span class="project-tag">Machine Learning</span>
+              <h3>Online Shoppers Purchase Prediction</h3>
+              <p class="flip-hint" aria-hidden="true"><span>↻</span> Hover or tap for details</p>
+            </div>
+          </div>
+
+          <!-- back: what it is, the tools, and the links -->
+          <div class="flip-face flip-back">
+            <div class="project-body">
+              <p class="flip-back-title" aria-hidden="true">Online Shoppers Purchase Prediction</p>
+              <p>Trained a random forest on 12,330 online shopping sessions to predict purchases, reaching about 0.76 ROC-AUC, and presented the results in an interactive Streamlit app. Group course project; my part was the analysis, modelling and app.</p>
+              <ul class="project-skills" data-cascade>
+            <li>Python</li>
+            <li>scikit-learn</li>
+            <li>Seaborn</li>
+            <li>Streamlit</li>
+          </ul>
+            </div>
+
+            <div class="project-footer">
+
+          <a
+            href="https://online-shoppers-purchase-prediction-ml.streamlit.app/"
+            target="_blank"
+            rel="noopener"
+            class="proj-link proj-link--primary"
+          >
+            Live demo →
+          </a>
+
+          <a
+            href="https://github.com/SELENA1405/online-shoppers-purchase-prediction"
+            target="_blank"
+            rel="noopener"
+            class="proj-link"
+          >
+            View code →
+          </a>
+
+        </div>
+          </div>
+
+        </div>
+      </article>
+
+
+      <!-- Student Screen Time -->
+      <article class="project-card" data-category="stats">
+        <div class="flip-inner">
+
+          <!-- front: the cover and title -->
+          <div class="flip-face flip-front">
+            <header class="post-head">
+          <span class="post-avatar" aria-hidden="true">SJ</span>
+          <span class="post-handle">selena1405</span>
+          <span class="post-dots" aria-hidden="true">•••</span>
+        </header>
+
+            <div class="post-cover post-cover--chamomile" aria-hidden="true">
+          <span class="cover-kicker">Statistics</span>
+          <span class="cover-title">Screen<br>Time</span>
+        </div>
+
+            <div class="flip-front-body">
+              <span class="project-tag">Statistical Analysis</span>
+              <h3>Student Screen Time &amp; Academic Performance</h3>
+              <p class="flip-hint" aria-hidden="true"><span>↻</span> Hover or tap for details</p>
+            </div>
+          </div>
+
+          <!-- back: what it is, the tools, and the links -->
+          <div class="flip-face flip-back">
+            <div class="project-body">
+              <p class="flip-back-title" aria-hidden="true">Student Screen Time &amp; Academic Performance</p>
+              <p>Explored survey data from 129 university students and ran statistical tests (correlation, ANOVA, t-tests, regression) on screen time and grades, then presented the findings in an interactive Streamlit app. Started as a group project, rebuilt and extended solo.</p>
+              <ul class="project-skills" data-cascade>
+            <li>Python</li>
+            <li>Pandas</li>
+            <li>NumPy</li>
+            <li>Streamlit</li>
+          </ul>
+            </div>
+
+            <div class="project-footer">
+
+          <a
+            href="https://screen-time-vs-academic-performance.streamlit.app/"
+            target="_blank"
+            rel="noopener"
+            class="proj-link proj-link--primary"
+          >
+            Live demo →
+          </a>
+
+          <a
+            href="https://github.com/SELENA1405/screen_time_app"
+            target="_blank"
+            rel="noopener"
+            class="proj-link"
+          >
+            View code →
+          </a>
+
+        </div>
+          </div>
+
+        </div>
+      </article>
+
+
+      <!-- Interactive Data Dashboard -->
+      <article class="project-card" data-category="viz">
+        <div class="flip-inner">
+
+          <!-- front: the cover and title -->
+          <div class="flip-face flip-front">
+            <header class="post-head">
+          <span class="post-avatar" aria-hidden="true">SJ</span>
+          <span class="post-handle">selena1405</span>
+          <span class="post-dots" aria-hidden="true">•••</span>
+        </header>
+
+            <div class="post-cover post-cover--sea" aria-hidden="true">
+          <span class="cover-kicker">Visualization</span>
+          <span class="cover-title">Dashboard</span>
+        </div>
+
+            <div class="flip-front-body">
+              <span class="project-tag">Data Visualization</span>
+              <h3>Interactive Data Dashboard: Tableau &amp; Streamlit</h3>
+              <p class="flip-hint" aria-hidden="true"><span>↻</span> Hover or tap for details</p>
+            </div>
+          </div>
+
+          <!-- back: what it is, the tools, and the links -->
+          <div class="flip-face flip-back">
+            <div class="project-body">
+              <p class="flip-back-title" aria-hidden="true">Interactive Data Dashboard: Tableau &amp; Streamlit</p>
+              <p>Built a Tableau dashboard on teaching evaluations and academic quality, then independently rebuilt it with Python, Pandas, Plotly and Streamlit, adding filters, an adjustable support threshold and summary KPIs.</p>
+              <ul class="project-skills" data-cascade>
+            <li>Tableau</li>
+            <li>Python</li>
+            <li>Plotly</li>
+            <li>Streamlit</li>
+          </ul>
+            </div>
+
+            <div class="project-footer">
+
+          <a
+            href="https://academic-and-quality-assurance-staff-dashboard.streamlit.app/"
+            target="_blank"
+            rel="noopener"
+            class="proj-link proj-link--primary"
+          >
+            Live demo →
+          </a>
+
+          <a
+            href="https://github.com/SELENA1405/Tableau-to-Streamlit-Visualization"
+            target="_blank"
+            rel="noopener"
+            class="proj-link"
+          >
+            View code →
+          </a>
+
+        </div>
+          </div>
+
+        </div>
+      </article>
+
+
+      <!-- FixifAi Classifier -->
+      <article class="project-card" data-category="ml">
+        <div class="flip-inner">
+
+          <!-- front: the cover and title -->
+          <div class="flip-face flip-front">
+            <header class="post-head">
+          <span class="post-avatar" aria-hidden="true">SJ</span>
+          <span class="post-handle">selena1405</span>
+          <span class="post-dots" aria-hidden="true">•••</span>
+        </header>
+
+            <div class="post-cover post-cover--peony" aria-hidden="true">
+          <span class="cover-kicker">Machine Learning</span>
+          <span class="cover-title">FixifAi</span>
+        </div>
+
+            <div class="flip-front-body">
+              <span class="project-tag">Machine Learning</span>
+              <h3>FixifAi Classifier</h3>
+              <p class="flip-hint" aria-hidden="true"><span>↻</span> Hover or tap for details</p>
+            </div>
+          </div>
+
+          <!-- back: what it is, the tools, and the links -->
+          <div class="flip-face flip-back">
+            <div class="project-body">
+              <p class="flip-back-title" aria-hidden="true">FixifAi Classifier</p>
+              <p>Classified HVAC sensor data as fault-free, damper stuck or sensor bias. Compared Decision Tree, Random Forest, Logistic Regression and Gradient Boosting, prevented data leakage with time-block validation, and built a Streamlit dashboard.</p>
+              <ul class="project-skills" data-cascade>
+            <li>Python</li>
+            <li>scikit-learn</li>
+            <li>Pandas</li>
+            <li>NumPy</li>
+          </ul>
+            </div>
+
+            <div class="project-footer">
+
+          <a
+            href="https://fixifai-classifier.streamlit.app"
+            target="_blank"
+            rel="noopener"
+            class="proj-link proj-link--primary"
+          >
+            Live demo →
+          </a>
+
+          <a
+            href="https://github.com/SELENA1405/fixifai-classifier"
+            target="_blank"
+            rel="noopener"
+            class="proj-link"
+          >
+            View code →
+          </a>
+
+        </div>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ── ACHIEVEMENTS ── -->
 <section id="certifications" class="fade-in">
 
   <div class="section-inner">
 
-    <h2 class="section-heading">
-      Achievements & Certifications
-    </h2>
+    <h2 class="section-title">Achievements &amp; Certifications</h2>
 
+    <!-- a card spread: the certificates start stacked; the toggle fans them out -->
+    <div class="cert-spread">
+
+    <div class="spread-toggle-wrap">
+      <label class="spread-toggle">
+        <input type="checkbox" class="spread-toggle-input">
+        <span class="spread-toggle-text spread-toggle-text--expand">Spread cards</span>
+        <span class="spread-toggle-text spread-toggle-text--collapse">Stack cards</span>
+      </label>
+    </div>
 
     <div class="certs-grid" data-stagger>
 
@@ -791,19 +967,22 @@
 
     </div>
 
+    </div>
+
   </div>
 
 </section>
 
 
-
 <!-- ── CONTACT ── -->
 <section id="contact" class="fade-in">
 
-  <div class="section-inner contact-inner">
+  <div class="section-inner">
 
+   <div class="contact-card">
+
+    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Let's work together</p>
     <h2 class="section-heading">Open to data &amp; ML roles</h2>
-
 
     <p class="contact-tagline">
       I'm looking for Data Analyst, Data Scientist and Machine Learning
@@ -853,6 +1032,8 @@
     </div>
 
     <p class="copy-status" role="status" aria-live="polite"></p>
+
+   </div>
 
   </div>
 

@@ -87,8 +87,16 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
 /* ── BACK TO TOP ── */
 const backToTopBtn = document.getElementById('back-to-top');
 
+// set while "Back to Top" carries the visitor up, so the Experience &
+// Education lists don't spring open again as the page glides past them
+let returningToTop = false;
+
 if (backToTopBtn) {
   backToTopBtn.addEventListener('click', () => {
+    closeLists();
+    returningToTop = true;
+    clearTimeout(backToTopBtn._done);
+    backToTopBtn._done = setTimeout(() => { returningToTop = false; }, 3000);  // fallback
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
@@ -170,17 +178,18 @@ const navLinks = document.querySelectorAll('.nav-link[data-section]');
 
 const sectionObserver = new IntersectionObserver(
   (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && !navClickLock) {
-        navLinks.forEach((link) => {
-          link.classList.toggle(
-            'active',
-            link.dataset.section === entry.target.id
-          );
-        });
-        moveNavIndicator();
-      }
+    if (navClickLock) return;
+    // Experience and Education sit side by side and can enter together:
+    // light up the first one in reading order
+    const entry = entries.find((e) => e.isIntersecting);
+    if (!entry) return;
+    navLinks.forEach((link) => {
+      link.classList.toggle(
+        'active',
+        link.dataset.section === entry.target.id
+      );
     });
+    moveNavIndicator();
   },
   {
     rootMargin: '-30% 0px -60% 0px',
@@ -256,17 +265,14 @@ detailsEls.forEach((details) => {
   });
 });
 
-// close a list without the page jumping: if it sits above the screen,
-// shift the scroll position by exactly the height it loses
-function autoClose(details) {
-  if (!details.open) return;
-  const above  = details.getBoundingClientRect().bottom < 0;
-  const before = details.offsetHeight;
-  details.open = false;
-  if (above) {
-    const lost = before - details.offsetHeight;
-    window.scrollTo({ top: window.scrollY - lost, behavior: 'instant' });
-  }
+// the auto-opened lists close only when the visitor clicks "Back to Top"
+// (lists the visitor opened or closed themselves are left as they are)
+function closeLists() {
+  detailsEls.forEach((details) => {
+    if (!details.open || details.dataset.manual) return;
+    clearTimeout(details._autoTimer);
+    details.open = false;
+  });
 }
 
 // opens when the list reaches the upper ~70% of the screen
@@ -274,7 +280,7 @@ const detailsOpenObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
       const details = entry.target;
-      if (details.dataset.manual) return;
+      if (details.dataset.manual || returningToTop) return;
 
       clearTimeout(details._autoTimer);
       if (entry.isIntersecting && !details.open) {
@@ -288,23 +294,7 @@ const detailsOpenObserver = new IntersectionObserver(
   { rootMargin: '0px 0px -30% 0px', threshold: 0 }
 );
 
-// closes once the list has left the screen completely
-const detailsCloseObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      const details = entry.target;
-      if (details.dataset.manual || entry.isIntersecting) return;
-      clearTimeout(details._autoTimer);
-      autoClose(details);
-    });
-  },
-  { threshold: 0 }
-);
-
-detailsEls.forEach((details) => {
-  detailsOpenObserver.observe(details);
-  detailsCloseObserver.observe(details);
-});
+detailsEls.forEach((details) => detailsOpenObserver.observe(details));
 
 
 /* ── TIMELINE: a diamond travels down the line as you scroll ── */
@@ -373,6 +363,158 @@ const fadeObserver = new IntersectionObserver(
 );
 
 fadeEls.forEach((el) => fadeObserver.observe(el));
+
+
+/* ── PROJECTS: flip cards ──
+   Hover or keyboard focus turns a card over (CSS). Touch screens have no
+   hover, so there a tap on the card turns it over, and a second tap turns it
+   back. Taps on the links on the back still open the links. */
+const filterBtns   = document.querySelectorAll('.filter-btn');
+const projectCards = [...document.querySelectorAll('.project-card[data-category]')];
+const filterStatus = document.querySelector('.filter-status');
+const canHover     = window.matchMedia('(hover: hover)').matches;
+
+if (!canHover) {
+  projectCards.forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      const flipped = card.classList.toggle('is-flipped');
+      // only one card turned over at a time
+      if (flipped) projectCards.forEach((other) => other !== card && other.classList.remove('is-flipped'));
+    });
+  });
+}
+
+// filtering: the chosen cards flip in from their edge
+function applyFilter(filter) {
+  const matches = (card) => filter === 'all' || card.dataset.category === filter;
+  let shown = 0;
+  projectCards.forEach((card) => {
+    card.getAnimations().forEach((a) => a.cancel());
+    card.classList.remove('is-flipped');
+    card.hidden = !matches(card);
+    if (card.hidden || reduceMotion) return;
+    card.animate(
+      [
+        { opacity: 0, transform: 'perspective(1200px) rotateY(-90deg)' },
+        { opacity: 1, transform: 'perspective(1200px) rotateY(0deg)' },
+      ],
+      { duration: 650, delay: shown++ * 80, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
+    );
+  });
+}
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+
+    filterBtns.forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+
+    applyFilter(filter);
+
+    if (filterStatus) {
+      const shown = projectCards.filter((c) => filter === 'all' || c.dataset.category === filter).length;
+      filterStatus.textContent = `Showing ${shown} project${shown === 1 ? '' : 's'}`;
+    }
+  });
+});
+
+
+/* ── GET IN TOUCH ── */
+const contactCard = document.querySelector('.contact-card');
+
+if (contactCard) {
+  // heading: wrap each word so it can rise in from behind a mask
+  const heading = contactCard.querySelector('.section-heading');
+  if (heading) {
+    const words = heading.textContent.trim().split(/\s+/);
+    heading.setAttribute('aria-label', words.join(' '));
+    heading.innerHTML = words
+      .map((w, i) => `<span class="word" aria-hidden="true"><span style="--w:${i}">${w.replace(/&/g, '&amp;')}</span></span>`)
+      .join(' ');
+  }
+
+  if (!reduceMotion) {
+    // magnetic buttons: lean a little toward the pointer
+    contactCard.querySelectorAll('.contact-btn').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        btn.style.setProperty('--pull-x', `${(e.clientX - (r.left + r.width / 2)) * 0.25}px`);
+        btn.style.setProperty('--pull-y', `${(e.clientY - (r.top + r.height / 2)) * 0.35}px`);
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.removeProperty('--pull-x');
+        btn.style.removeProperty('--pull-y');
+      });
+    });
+  }
+}
+
+
+/* ── ACHIEVEMENTS: card spread ──
+   The toggle (a checkbox) does the work in CSS. This adds two things:
+   clicking the stacked pile spreads it, and while stacked, the cards hidden
+   under the top one are switched off so keyboard focus can't land on them. */
+const certSpread  = document.querySelector('.cert-spread');
+const spreadInput = document.querySelector('.spread-toggle-input');
+const certCards   = [...document.querySelectorAll('.cert-spread .cert-card')];
+const wideCerts   = window.matchMedia('(min-width: 821px)');
+
+function syncCertSpread() {
+  const stackedNow = wideCerts.matches && !spreadInput.checked;
+  certCards.forEach((card, i) => { card.inert = stackedNow && i > 0; });
+}
+
+if (certSpread && spreadInput) {
+  spreadInput.addEventListener('change', syncCertSpread);
+  wideCerts.addEventListener('change', syncCertSpread);
+  certSpread.querySelector('.certs-grid').addEventListener('click', (e) => {
+    if (!wideCerts.matches || spreadInput.checked || e.target.closest('a')) return;
+    spreadInput.checked = true;
+    syncCertSpread();
+  });
+  syncCertSpread();
+}
+
+
+/* ── SCROLL PROGRESS + PARALLAX ── */
+const progressBar   = document.querySelector('.scroll-progress');
+const parallaxEls   = document.querySelectorAll('.hero-visual');
+let glideTicking = false;
+
+function updateGlide() {
+  glideTicking = false;
+  if (returningToTop && window.scrollY <= 2) returningToTop = false;   // arrived at the top
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (progressBar) {
+    progressBar.style.setProperty('--progress', max > 0 ? (window.scrollY / max).toFixed(4) : 0);
+  }
+  if (reduceMotion) return;
+  const mid = window.innerHeight / 2;
+  parallaxEls.forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+    // distance of the element's centre from the middle of the screen
+    const limit = Math.min(mid, 400);   // circles never wander more than ~50px
+    const shift = Math.max(-limit, Math.min(limit, r.top + r.height / 2 - mid));
+    el.style.setProperty('--shift', Math.round(shift));
+  });
+}
+
+function requestGlide() {
+  if (!glideTicking) {
+    glideTicking = true;
+    requestAnimationFrame(updateGlide);
+  }
+}
+
+window.addEventListener('scroll', requestGlide, { passive: true });
+window.addEventListener('resize', requestGlide);
+updateGlide();
 
 
 /* ── SMOOTH SCROLL for all anchor links ── */
